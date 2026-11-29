@@ -1,0 +1,41 @@
+TRACE STUDIO    |    THEORY OF AUTOMATA
+Azhan Masood    |    SAP ID 62914    |    Project 13
+Assigned expression: (k + kkg + kk)*h* + kh* + kkh
+
+Open on Windows
+1. Right-click the ZIP and choose Extract All.
+2. Open the extracted Azhan_Masood_Project_13 folder.
+3. Double-click Start_Windows.bat. Python 3.8 or newer must be installed.
+4. Keep the launcher window open. The website opens in your default browser.
+   If the tab does not open, copy the http://127.0.0.1:... address printed
+   in the launcher. To stop the local server, press Ctrl+C in the launcher.
+
+Manual launch
+Windows: py -3 start.py
+macOS/Linux: python3 start.py
+Optional fixed address: python start.py --port 8080
+The graphical app works offline. All fonts, graph rendering, code and the
+PDF guide ship in this folder. No pip, Node.js or Graphviz setup is needed.
+
+Two-minute viva demo
+1. Click Run test for kkghh. Watch the dot travel along the arrows.
+2. Pause after the second k. M4 means at least two trailing k symbols.
+   Step forward: g closes the kkg block and returns to M0.
+3. Click kg. The second symbol sends the machine to M1, the rejecting sink.
+4. Click ε to test the empty word. The start state M0 is already final.
+5. Switch between ε-NFA, DFA and Minimized DFA. Select Table or open the
+   transition log to inspect a run. Use + to zoom. Drag or scroll to pan.
+6. Open Construction to inspect actual lexical tokens, postfix notation,
+   the 26 Thompson fragments, NFA subsets and Hopcroft refinements.
+7. Select Code guide to open the project report and source walkthrough.
+
+Expression syntax
+ASCII letters and digits are single-symbol literals. Use + for union,
+adjacent atoms for concatenation, * for zero or more repeats, and ε for
+the empty word in an expression. Parentheses group expressions. Expression
+spaces are ignored. Test-string spaces are actual input symbols. An empty
+test field means ε; clicking the ε sample clears the field and runs it.
+Try (a+b)*abb as a different expression. Try (a+b or a++b for syntax errors.
+
+Reproduce verification: python verify.py
+Source map, proofs, diagrams and Roman Urdu viva notes are in the PDF.

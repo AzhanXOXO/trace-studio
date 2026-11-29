@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f1922" />
+    <title>Trace Studio · Azhan Masood</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <div class="brand">
+          <span class="brand-symbol" aria-hidden="true"
+            ><svg viewBox="0 0 34 34">
+              <path
+                d="M5 23h6l6-12h6l-6 12h6l6-12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.8"
+                stroke-linejoin="round"
+              /></svg></span
+          >Trace Studio
+        </div>
+        <nav aria-label="Workspace">
+          <button id="navSim" class="nav active" aria-pressed="true">Simulator</button
+          ><button id="navBuild" class="nav" aria-pressed="false">Construction</button
+          ><a class="nav guide" href="/guide.pdf" target="_blank" rel="noopener"
+            >Code guide
+            <svg class="external" viewBox="0 0 12 12" aria-hidden="true">
+              <path
+                d="M3 9 9 3M4 3h5v5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+              /></svg
+          ></a>
+        </nav>
+        <div class="author"><i></i> Azhan Masood</div>
+      </div>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <p class="kicker">Theory of Automata <span>/</span> Project 13</p>
+          <h1 id="pageTitle">Automaton simulator</h1>
+        </div>
+        <p id="alphabet" class="alphabet" aria-label="Input alphabet"></p>
+      </section>
+      <form id="compiler" class="compiler">
+        <label for="expression"><span class="math-mark">ƒ</span> Regular expression</label
+        ><input
+          id="expression"
+          type="text"
+          aria-describedby="buildError"
+          spellcheck="false"
+          autocomplete="off"
+          maxlength="180"
+          placeholder="Enter a regular expression"
+          required
+        />
+        <button id="buildButton" class="button rebuild" type="submit">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m11 2-7 10h5l-1 6 8-11h-6z" /></svg
+          >Build
+        </button>
+      </form>
+      <div id="buildError" class="alert" role="alert" hidden></div>
+      <section id="simulator" aria-label="Automaton simulator">
+        <div class="desk">
+          <aside class="rack">
+            <section class="rack-block">
+              <h2 class="section-label">Machine</h2>
+              <div id="machineList" class="machine-list">
+                <button data-machine="nfa">
+                  <svg class="machine-icon" viewBox="0 0 28 28" aria-hidden="true">
+                    <path d="m6 14 14-7m-14 7 14 7" />
+                    <circle cx="5" cy="14" r="2.5" />
+                    <circle cx="21" cy="7" r="2.5" />
+                    <circle cx="21" cy="21" r="2.5" /></svg
+                  ><span>ε-NFA<small>Thompson construction</small></span
+                  ><b></b>
+                </button>
+                <button data-machine="dfa">
+                  <svg class="machine-icon" viewBox="0 0 28 28" aria-hidden="true">
+                    <path d="M6 17 14 7l8 10H6" />
+                    <circle cx="6" cy="18" r="2.5" />
+                    <circle cx="14" cy="7" r="2.5" />
+                    <circle cx="22" cy="18" r="2.5" /></svg
+                  ><span>DFA<small>Subset construction</small></span
+                  ><b></b>
+                </button>
+                <button data-machine="min" aria-pressed="true">
+                  <svg class="machine-icon" viewBox="0 0 28 28" aria-hidden="true">
+                    <path d="M7 14h13" />
+                    <circle cx="7" cy="14" r="3" />
+                    <circle cx="21" cy="14" r="5" />
+                    <circle cx="21" cy="14" r="2.6" /></svg
+                  ><span>Minimized DFA<small>Hopcroft refinement</small></span
+                  ><b></b>
+                </button>
+              </div>
+            </section>
+            <form id="tester" class="rack-block test-block">
+              <h2 class="section-label"><label for="word">Test string</label></h2>
+              <input
+                id="word"
+                spellcheck="false"
+                autocomplete="off"
+                maxlength="160"
+                value="kkghh"
+                placeholder="Empty string (ε)"
+                aria-describedby="emptyHint"
+              /><small id="emptyHint">Leave blank for ε.</small>
+              <div id="samples" class="samples" aria-label="Test examples"></div>
+              <button type="submit" class="button primary" id="runButton">
+                Run test <span aria-hidden="true">→</span>
+              </button>
+            </form>
+            <div class="verdict" id="verdict" role="status">
+              <span id="verdictName">Ready</span>
+              <p id="verdictDetail">Run a string to see its result.</p>
+            </div>
+          </aside>
+          <article class="monitor">
+            <div class="monitor-head">
+              <div>
+                <p class="section-label">State machine</p>
+                <h2 id="machineTitle">Minimized DFA</h2>
+              </div>
+              <div class="toggle" aria-label="Machine view">
+                <button data-view="diagram" aria-pressed="true">Diagram</button
+                ><button data-view="table" aria-pressed="false">Table</button>
+              </div>
+            </div>
+            <div id="graphPane">
+              <div
+                id="viewport"
+                role="region"
+                tabindex="0"
+                aria-label="State diagram, zoom with the controls and drag to pan"
+              >
+                <div id="svgHost"></div>
+                <p id="graphStatus">Drawing machine…</p>
+              </div>
+              <div class="graph-tools">
+                <div class="legend">
+                  <span><i class="start-key"></i>Start</span
+                  ><span><i class="final-key"></i>Final</span
+                  ><span><i class="active-key"></i>Active</span>
+                </div>
+                <div class="zoom" aria-label="Diagram zoom">
+                  <button id="zoomOut" aria-label="Zoom out">−</button
+                  ><button id="zoomFit" title="Fit to canvas">Fit</button
+                  ><button id="zoomIn" aria-label="Zoom in">+</button>
+                </div>
+              </div>
+            </div>
+            <div id="tablePane" hidden>
+              <p class="table-hint">→ Start &nbsp; ◎ Final &nbsp; ∅ Empty set</p>
+              <div
+                id="tableHost"
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Transition table"
+              ></div>
+            </div>
+            <div class="transport">
+              <div class="transport-head">
+                <span class="section-label">Input tape</span
+                ><span id="stepCounter" class="mono">0 / 0</span>
+              </div>
+              <div class="play-row">
+                <div class="buttons">
+                  <button
+                    type="button"
+                    id="previous"
+                    aria-label="Previous step"
+                    title="Previous step"
+                  >
+                    <svg viewBox="0 0 20 20"><path d="M5 4v12M15 4l-8 6 8 6z" /></svg></button
+                  ><button type="button" id="play" aria-label="Play trace" title="Play trace">
+                    <svg viewBox="0 0 20 20">
+                      <path id="playPath" d="M6 3l10 7-10 7z" />
+                    </svg></button
+                  ><button type="button" id="next" aria-label="Next step" title="Next step">
+                    <svg viewBox="0 0 20 20"><path d="M15 4v12M5 4l8 6-8 6z" /></svg>
+                  </button>
+                </div>
+                <div class="tape" id="tape" aria-label="Input symbols"></div>
+                <select id="rate" aria-label="Playback speed">
+                  <option value=".5">0.5×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="2">2×</option>
+                </select>
+              </div>
+              <div id="stepSummary" class="step-summary">Choose a machine and run a test.</div>
+            </div>
+          </article>
+        </div>
+        <details class="log" id="log">
+          <summary>Transition log <span id="logCount"></span></summary>
+          <div id="logBody" class="table-scroll"></div>
+        </details>
+      </section>
+      <section id="construction" aria-label="Construction notebook" hidden>
+        <div class="notebook">
+          <div class="book-head">
+            <p class="section-label">Construction notebook</p>
+            <div class="book-tabs">
+              <button data-stage="lexer" aria-pressed="true">Lexer &amp; parser</button
+              ><button data-stage="nfa">Thompson fragments</button
+              ><button data-stage="dfa">Subset states</button
+              ><button data-stage="min">Minimization</button>
+            </div>
+          </div>
+          <div id="bookBody"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Riphah International University</span
+      ><span>Azhan Masood <b>·</b> 62914 <b>·</b> CS3683</span>
+    </footer>
+  </body>
+</html>
