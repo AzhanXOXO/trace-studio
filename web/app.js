@@ -1,5 +1,8 @@
 // Python supplies all transition data and verdicts. The browser presents and plays them.
 import { StateGraph } from "./graph.js";
+import { pythonFetch } from "./python_api.js";
+// start.py serves on localhost; anywhere else (GitHub Pages) Python runs in the browser.
+const LOCAL_SERVER = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 const $ = (id) => document.getElementById(id);
 const buttons = (selector) => Array.from(document.querySelectorAll(selector));
 const graph = new StateGraph($("viewport"), $("svgHost"), $("graphStatus"));
@@ -56,7 +59,7 @@ async function request(url, payload) {
         body: JSON.stringify(payload),
       }
     : {};
-  const response = await fetch(url, options);
+  const response = LOCAL_SERVER ? await fetch(url, options) : await pythonFetch(url, options);
   const result = await response.json();
   if (!response.ok)
     throw Object.assign(new Error(result.error || "Request failed."), {

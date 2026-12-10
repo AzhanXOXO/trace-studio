@@ -1,20 +1,20 @@
 @font-face {
   font-family: Barlow;
-  src: url(/fonts/barlow-400.woff2);
+  src: url(fonts/barlow-400.woff2);
 }
 @font-face {
   font-family: Barlow;
-  src: url(/fonts/barlow-600.woff2);
+  src: url(fonts/barlow-600.woff2);
   font-weight: 600;
 }
 @font-face {
   font-family: Barlow;
-  src: url(/fonts/barlow-700.woff2);
+  src: url(fonts/barlow-700.woff2);
   font-weight: 700;
 }
 @font-face {
   font-family: Plex;
-  src: url(/fonts/ibm-plex-mono-500.woff2);
+  src: url(fonts/ibm-plex-mono-500.woff2);
   font-weight: 500;
 }
 :root {
